@@ -38,19 +38,22 @@ Bongkar arsip `.xp3`, dekripsi `.tjs` / `.ks`, parse & recompile skenario `.scn`
 
 ---
 
-## Prompt Setup Otomatis MCP & Skill oleh AI
+## Prompt Setup Otomatis MCP & Skill oleh AI (Claude, Codex, Cursor, Antigravity, dll.)
 
-Salin dan tempel prompt ini ke AI Agent (Antigravity `agy`, Claude, atau Cursor) **langsung di dalam folder game KiriKiri** agar AI meng-clone repo ini, menginstal MCP server, mengaktifkan skill & rules, dan memverifikasi semuanya secara otomatis:
+Salin dan tempel prompt ini ke AI Agent apa pun (**Claude Code, Claude Desktop, OpenAI Codex, Cursor, Windsurf, atau Antigravity `agy`**) **langsung di dalam folder game KiriKiri**:
 
 ```text
 Kamu bekerja langsung di dalam folder game KiriKiri ini.
-Tolong clone dan setup `MCP-KiriKiri-Translate` (MCP server + AI Skill) secara otomatis:
+Tolong clone dan setup `MCP-KiriKiri-Translate` (MCP server + AI Skill) secara otomatis sesuai client/environment yang kamu gunakan:
 1. Jika folder `MCP-KiriKiri-Translate` belum ada di sini, clone dari GitHub:
    `git clone https://github.com/myzert/MCP-KiriKiri-Translate.git`
-2. Deteksi path absolut folder `MCP-KiriKiri-Translate` dan daftarkan MCP server `mcp-kirikiri-translate` ke MCP client yang aktif:
-   - Antigravity: `agy mcp add --env PYTHONIOENCODING=utf-8 --env PYTHONPATH=<PATH_REPO> mcp-kirikiri-translate python3 <PATH_REPO>/server.py`
-   - Claude/Cursor: update konfigurasi MCP menggunakan `mcp_config.json` dengan path absolut `<PATH_REPO>/server.py`.
-3. Baca dan aktifkan Skill & Rules dari `<PATH_REPO>/SKILL.md`, `<PATH_REPO>/RULES.md`, `<PATH_REPO>/AGENTS.md`, `<PATH_REPO>/.cursorrules`, dan `<PATH_REPO>/.agents/`.
+2. Deteksi path absolut `<PATH_REPO>` dan daftarkan MCP server `mcp-kirikiri-translate` ke client MCP yang aktif:
+   - Claude Code: `claude mcp add mcp-kirikiri-translate -e PYTHONIOENCODING=utf-8 -e PYTHONPATH=<PATH_REPO> -- python3 <PATH_REPO>/server.py`
+   - OpenAI Codex CLI: `codex mcp add mcp-kirikiri-translate --env PYTHONIOENCODING=utf-8 --env PYTHONPATH=<PATH_REPO> -- python3 <PATH_REPO>/server.py`
+   - Antigravity (`agy`): `agy mcp add --env PYTHONIOENCODING=utf-8 --env PYTHONPATH=<PATH_REPO> mcp-kirikiri-translate python3 <PATH_REPO>/server.py`
+   - Claude Desktop / Cursor / Windsurf / lainnya: tambahkan konfigurasi dari `<PATH_REPO>/mcp_config.json` dengan path absolut `<PATH_REPO>/server.py` ke file config MCP client-mu.
+   - Jika client tidak mendukung MCP, kamu tetap bisa langsung memakai CLI (`python3 <PATH_REPO>/cli.py`).
+3. Baca dan patuhi Skill & Rules dari `<PATH_REPO>/SKILL.md`, `<PATH_REPO>/RULES.md`, `<PATH_REPO>/AGENTS.md`, `<PATH_REPO>/.cursorrules`, dan `<PATH_REPO>/.agents/`.
 4. Jalankan `python3 -m unittest discover -s tests -v` di dalam `<PATH_REPO>` untuk memastikan semua modul & MCP server normal.
 5. ATURAN WAJIB SEBELUM MODIFIKASI GAME: Sebelum unpack, edit, atau packing file game apa pun, WAJIB backup dulu file `.xp3` target (dan `patch.xp3` jika ada) ke folder `_backup_original/`!
 ```
@@ -59,6 +62,7 @@ Tolong clone dan setup `MCP-KiriKiri-Translate` (MCP server + AI Skill) secara o
 
 ## Integrasi MCP, Skill & Rules AI
 
+- **Universal AI Agent Support:** Mendukung **Claude Code**, **Claude Desktop**, **OpenAI Codex**, **Cursor**, **Windsurf**, **Antigravity (`agy`)**, maupun mode **CLI mandiri** tanpa MCP.
 - **AI Agent Skill (`SKILL.md`):** Lihat [SKILL.md](SKILL.md) (juga tersedia di [.agents/skills/mcp-kirikiri-translate/SKILL.md](.agents/skills/mcp-kirikiri-translate/SKILL.md)) untuk panduan lengkap AI Agent, aturan **wajib backup sebelum eksekusi**, serta **command prompt siap paste** yang dijalankan langsung di dalam folder game.
 - **Aturan Wajib (`RULES.md` / `AGENTS.md` / `.cursorrules`):** Lihat [RULES.md](RULES.md), [AGENTS.md](AGENTS.md), [.cursorrules](.cursorrules), dan [.agents/rules/kirikiri-translate.md](.agents/rules/kirikiri-translate.md) untuk aturan keselamatan backup, proteksi tag KiriKiri, dan alur multi-bahasa.
 
@@ -87,13 +91,25 @@ MCP-KiriKiri-Translate/
 └── README.md
 ```
 
-### Antigravity CLI (`agy`)
+### Cara Manual per Client MCP
+
+#### Claude Code
+```bash
+claude mcp add mcp-kirikiri-translate -e PYTHONIOENCODING=utf-8 -e PYTHONPATH=/path/to/MCP-KiriKiri-Translate -- python3 /path/to/MCP-KiriKiri-Translate/server.py
+```
+
+#### OpenAI Codex CLI
+```bash
+codex mcp add mcp-kirikiri-translate --env PYTHONIOENCODING=utf-8 --env PYTHONPATH=/path/to/MCP-KiriKiri-Translate -- python3 /path/to/MCP-KiriKiri-Translate/server.py
+```
+
+#### Antigravity CLI (`agy`)
 ```bash
 agy mcp add --env PYTHONIOENCODING=utf-8 --env PYTHONPATH=/path/to/MCP-KiriKiri-Translate mcp-kirikiri-translate python3 /path/to/MCP-KiriKiri-Translate/server.py
 ```
 
-### Claude Desktop / Cursor (`mcp_config.json`)
-Lihat `mcp_config.json` dan sesuaikan path ke folder `MCP-KiriKiri-Translate`.
+#### Claude Desktop / Cursor / Windsurf (`mcp_config.json`)
+Lihat [mcp_config.json](mcp_config.json) dan sesuaikan path ke folder `MCP-KiriKiri-Translate`.
 
 ---
 
