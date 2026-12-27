@@ -64,7 +64,7 @@ Tolong clone dan setup `MCP-KiriKiri-Translate` (MCP server + AI Skill) secara o
 ## Integrasi MCP, Skill & Rules AI
 
 - **Universal AI Agent Support:** Mendukung **Claude Code**, **Claude Desktop**, **OpenAI Codex**, **Cursor**, **Windsurf**, **Antigravity (`agy`)**, maupun mode **CLI mandiri** tanpa MCP.
-- **AI Agent Skill (`SKILL.md`):** Lihat [SKILL.md](SKILL.md) (juga tersedia di [.agents/skills/mcp-kirikiri-translate/SKILL.md](.agents/skills/mcp-kirikiri-translate/SKILL.md)) untuk panduan lengkap AI Agent, aturan **wajib backup sebelum eksekusi**, serta **command prompt siap paste** yang dijalankan langsung di dalam folder game.
+- **AI Agent Skill (`SKILL.md`):** Lihat [SKILL.md](SKILL.md) (juga tersedia di [.agents/skills/mcp-kirikiri-translate/SKILL.md](.agents/skills/mcp-kirikiri-translate/SKILL.md)) untuk panduan lengkap AI Agent, aturan **wajib backup sebelum eksekusi**, **troubleshooting masalah umum** (root-path `patch.xp3`, `SetUILanguageType`, PSB `arr3`, dan nameplate `700x68 vs 570x68`), serta **command prompt siap paste** yang dijalankan langsung di dalam folder game.
 - **Aturan Wajib (`RULES.md` / `AGENTS.md` / `.cursorrules`):** Lihat [RULES.md](RULES.md), [AGENTS.md](AGENTS.md), [.cursorrules](.cursorrules), dan [.agents/rules/kirikiri-translate.md](.agents/rules/kirikiri-translate.md) untuk aturan keselamatan backup, proteksi tag KiriKiri, dan alur multi-bahasa.
 
 ### Struktur Repositori

@@ -97,12 +97,30 @@ Kamu bekerja langsung di dalam folder game KiriKiri ini.
 ATURAN WAJIB: Sebelum melakukan unpack, edit, atau packing apa pun, WAJIB buat backup terlebih dahulu ke folder `_backup_original/` (backup file `.xp3` target dan `patch.xp3` jika sudah ada). Jangan pernah menimpa file asli tanpa backup!
 
 Setelah backup aman:
-1. Baca `MCP-KiriKiri-Translate/SKILL.md` dan gunakan MCP/CLI `MCP-KiriKiri-Translate`.
-2. Inspeksi file `.xp3` di folder game ini dan ekstrak hanya file skenario (`.scn` / `.ks`).
+1. Baca `MCP-KiriKiri-Translate/SKILL.md` dan `RULES.md`, lalu gunakan MCP/CLI `MCP-KiriKiri-Translate`.
+2. Inspeksi file `.xp3` di folder game ini dan ekstrak hanya file skenario (`.scn` / `.ks`) serta file konfigurasi/UI bahasa (`main/default.tjs`, `main/custom.tjs`, `main/config_pulldown.func`, `main/syslangtext_en.ini`, `uipsd/config_pulldown.csv`, `uipsd/config_game.csv`).
 3. Decode skenario ke JSON, terjemahkan ke Bahasa Indonesia (`id`) dengan gaya VN yang alami (jaga tag `[r]`, `[l]`, `[p]`, `%s`, kutip `「...」`, dan honorifics).
 4. Jika game mendukung multi-bahasa (`.scn`), gunakan `krkr_add_language` untuk menambahkan slot bahasa `id` tanpa menghapus bahasa asli. Jika tidak, gunakan `krkr_encode_script`.
-5. Pack hasil patch ke `patch.xp3` di root folder game dan verifikasi hasilnya.
+5. Daftarkan bahasa `id` ke `main/default.tjs` + `main/syslangtext_id.ini` (`krkr_register_game_language`), lengkapi `main/config_pulldown.func` (`id_ui`/`id_lsui` -> `SetUILanguageType(1)`), `uipsd/config_pulldown.csv`, `uipsd/config_game.csv`, PNG tombol `id`, serta fallback nameplate `id_name_` -> `en_name_` di `main/custom.tjs` (`GetNameLayerImageFile`).
+6. Salin file konfigurasi/UI dari `main/` dan `uipsd/` ke **root** `./_work_tl/patched/` (karena `Storages.addAutoPath("patch.xp3>")` membaca root arsip), lalu pack ke `patch.xp3` di root folder game dan verifikasi hasilnya.
 ```
+
+---
+
+## Troubleshooting & Masalah Umum (Wajib Diketahui AI)
+
+1. **Bahasa baru (`id`) tidak muncul di menu Game / Config:**
+   - **Penyebab:** `Initialize.tjs` sering hanya memanggil `Storages.addAutoPath("patch.xp3>")` pada **root** arsip, bukan subfolder `main/` atau `uipsd/`.
+   - **Solusi:** Salin `default.tjs`, `custom.tjs`, `config_pulldown.func`, `syslangtext_<lang>.ini`, `config_pulldown.csv`, `config_game.csv`, dan semua PNG tombolnya ke **root** `patch.xp3` (selain di `main/` dan `uipsd/`).
+2. **Crash saat memilih bahasa baru di Config UI:**
+   - **Penyebab:** `SetUILanguageType(3)` mencari file UI lengkap `config_id.csv`, `title_id.csv`, dll. yang tidak ada.
+   - **Solusi:** Arahkan `<lang>_ui` dan `<lang>_lsui` di `config_pulldown.func` ke `SetUILanguageType(1)` (UI English), sedangkan `<lang>_tx` dan `<lang>_up` tetap ke slot indeks bahasa baru (`3`).
+3. **Crash saat New Game / Load Game setelah rebuild `.scn` (PSB):**
+   - **Penyebab:** `arr3` pada PSB name-trie harus berisi indeks node terminal (`da_idx`), bukan `[0, 1, 2, ...]`.
+   - **Solusi:** Sudah diperbaiki di `kirikiri_core/psb_engine.py` (`_build_name_trie`). Pastikan selalu memakai versi terbaru `MCP-KiriKiri-Translate`.
+4. **Error `Transition layer size mismatch 700x68 and 570x68` saat dialog muncul:**
+   - **Penyebab:** `GetNameLayerImageFile` di `main/custom.tjs` mencari `id_name_<karakter>.png` (`700x68`), lalu fallback ke teks nameplate (`570x68`) saat file tidak ada.
+   - **Solusi:** Tambahkan fallback di `GetNameLayerImageFile` (`main/custom.tjs`): jika `image == "" && CurrentLanguageTag == "id"`, gunakan `getExistImageName("en_name_" + tag)`.
 
 ### 2. Prompt Terjemah Pakai Otak LLM (Kualitas Maksimal)
 ```text
