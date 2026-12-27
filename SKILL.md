@@ -72,6 +72,7 @@ Atau via MCP: `krkr_unpack_xp3(xp3_path="after.xp3", output_dir="./_work_tl/extr
      - `main/config_pulldown.func`: tambahkan `<lang>_ui`, `<lang>_tx`, `<lang>_up`, `<lang>_lsui`, `<lang>_lstx`, `<lang>_lssb` (jika tidak membuat UI full `config_<lang>.csv`, arahkan `<lang>_ui` dan `<lang>_lsui` ke `SetUILanguageType(1)` / UI Inggris, sedangkan `<lang>_tx` dan `<lang>_up` ke index slot bahasa baru).
      - `uipsd/config_pulldown.csv` & gambar `uipsd/config_pulldown@__<lang>%button;{normal,over,on,nosave}.png`.
      - `uipsd/config_game.csv` (tambahkan `<lang>_defo`, `<lang>_over`, `<lang>_on`) & gambar `uipsd/config_game@language%button;<lang>__defo.png`, `<lang>__over.png`, `<lang>__on.png`.
+     - Jika game memakai gambar nameplate per bahasa (`GetNameLayerImageFile` di `main/custom.tjs` mencari `<lang>_name_<tag>.png`), tambahkan fallback ke `en_name_<tag>` agar tidak error `Transition layer size mismatch 700x68 and 570x68`.
 - **Opsi B — Timpa Slot Bahasa Tertentu:**
   Gunakan `krkr_encode_script(original_script_path=..., translation_json_path=..., output_script_path=..., target_lang="1")`.
 
