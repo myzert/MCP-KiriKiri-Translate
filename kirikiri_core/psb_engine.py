@@ -378,15 +378,18 @@ class PSBFile:
             trie_edges.append({"__term__": name_id})  # type: ignore
             trie_edges[cur][0] = leaf_id
 
-        # Pack into double-array (arr1=base/val, arr2=parent)
+        # Pack into double-array (arr1=base/val, arr2=parent, arr3[name_id]=terminal da_idx)
         arr1: List[int] = [0]
         arr2: List[int] = [0]
+        arr3: List[int] = [0] * len(sorted_names)
         used = {0}
 
         def place_node(trie_node: int, da_idx: int) -> None:
             edges = trie_edges[trie_node]
             if "__term__" in edges:
-                arr1[da_idx] = edges["__term__"]  # type: ignore
+                name_id = edges["__term__"]  # type: ignore
+                arr1[da_idx] = name_id
+                arr3[name_id] = da_idx
                 return
             chars = sorted(edges.keys())
             if not chars:
@@ -408,7 +411,6 @@ class PSBFile:
                 place_node(edges[c], base + c)
 
         place_node(0, 0)
-        arr3 = list(range(len(sorted_names)))
         return _pack_int_array(arr1) + _pack_int_array(arr2) + _pack_int_array(arr3)
 
     def _write_value(self, val: Any, name_to_id: Dict[str, int], str_to_id: Dict[str, int]) -> bytes:
