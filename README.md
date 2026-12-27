@@ -40,15 +40,19 @@ Bongkar arsip `.xp3`, dekripsi `.tjs` / `.ks`, parse & recompile skenario `.scn`
 
 ## Prompt Setup Otomatis MCP & Skill oleh AI
 
-Salin dan tempel prompt ini ke AI Agent (Antigravity `agy`, Claude, atau Cursor) di dalam folder game / repositori agar AI **menginstal MCP server, mengaktifkan skill & rules, serta memverifikasi semuanya secara otomatis**:
+Salin dan tempel prompt ini ke AI Agent (Antigravity `agy`, Claude, atau Cursor) **langsung di dalam folder game KiriKiri** agar AI meng-clone repo ini, menginstal MCP server, mengaktifkan skill & rules, dan memverifikasi semuanya secara otomatis:
 
 ```text
-Tolong setup MCP server dan AI Skill untuk `KiriKiri-Ethornell-Translate` secara otomatis di environment ini:
-1. Deteksi path absolut folder `KiriKiri-Ethornell-Translate`.
-2. Daftarkan MCP server `kirikiri-ethornell-translate` ke konfigurasi MCP client yang aktif (misalnya via `agy mcp add --env PYTHONIOENCODING=utf-8 --env PYTHONPATH=<PATH_REPO> kirikiri-ethornell-translate python3 <PATH_REPO>/server.py` atau update file `mcp_config.json` / config Claude/Cursor).
-3. Pastikan Skill (`SKILL.md` / `.agents/skills/kirikiri-ethornell-translate/SKILL.md`) dan Rules (`RULES.md`, `AGENTS.md`, `.cursorrules`, `.agents/rules/kirikiri-translate.md`) terbaca dan aktif.
-4. Jalankan `python3 -m unittest discover -s tests -v` di dalam folder repo untuk memastikan semua modul dan MCP server berjalan normal.
-5. Ingat aturan wajib di `RULES.md`: sebelum membongkar/mengubah file game KiriKiri apa pun, wajib backup dulu ke `_backup_original/`.
+Kamu bekerja langsung di dalam folder game KiriKiri ini.
+Tolong clone dan setup `KiriKiri-Ethornell-Translate` (MCP server + AI Skill) secara otomatis:
+1. Jika folder `KiriKiri-Ethornell-Translate` belum ada di sini, clone dari GitHub:
+   `git clone https://github.com/myzert/KiriKiri-Ethornell-Translate.git`
+2. Deteksi path absolut folder `KiriKiri-Ethornell-Translate` dan daftarkan MCP server `kirikiri-ethornell-translate` ke MCP client yang aktif:
+   - Antigravity: `agy mcp add --env PYTHONIOENCODING=utf-8 --env PYTHONPATH=<PATH_REPO> kirikiri-ethornell-translate python3 <PATH_REPO>/server.py`
+   - Claude/Cursor: update konfigurasi MCP menggunakan `mcp_config.json` dengan path absolut `<PATH_REPO>/server.py`.
+3. Baca dan aktifkan Skill & Rules dari `<PATH_REPO>/SKILL.md`, `<PATH_REPO>/RULES.md`, `<PATH_REPO>/AGENTS.md`, `<PATH_REPO>/.cursorrules`, dan `<PATH_REPO>/.agents/`.
+4. Jalankan `python3 -m unittest discover -s tests -v` di dalam `<PATH_REPO>` untuk memastikan semua modul & MCP server normal.
+5. ATURAN WAJIB SEBELUM MODIFIKASI GAME: Sebelum unpack, edit, atau packing file game apa pun, WAJIB backup dulu file `.xp3` target (dan `patch.xp3` jika ada) ke folder `_backup_original/`!
 ```
 
 ---
