@@ -38,7 +38,9 @@ Bongkar arsip `.xp3`, dekripsi `.tjs` / `.ks`, parse & recompile skenario `.scn`
 
 ---
 
-## Integrasi MCP
+## Integrasi MCP & AI Skill
+
+- **AI Agent Skill (`SKILL.md`):** Lihat [SKILL.md](SKILL.md) untuk panduan lengkap bagi AI Agent, aturan **wajib backup sebelum eksekusi**, serta **command prompt siap paste** yang dijalankan langsung di dalam folder game.
 
 ### Antigravity CLI (`agy`)
 ```bash
