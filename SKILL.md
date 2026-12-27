@@ -76,6 +76,9 @@ Atau via MCP: `krkr_unpack_xp3(xp3_path="after.xp3", output_dir="./_work_tl/extr
   Gunakan `krkr_encode_script(original_script_path=..., translation_json_path=..., output_script_path=..., target_lang="1")`.
 
 ### Langkah 7: Pack ke `patch.xp3`
+> [!IMPORTANT]
+> **Aturan Path `patch.xp3`:** Banyak game KiriKiri (`Initialize.tjs`) hanya memanggil `Storages.addAutoPath("patch.xp3>")` pada **root** arsip. Karena itu, file yang dipanggil tanpa nama folder (seperti `default.tjs`, `config_pulldown.func`, `syslangtext_<lang>.ini`, `config_pulldown.csv`, `config_game.csv`, dan aset PNG-nya) **WAJIB disalin ke root `./_work_tl/patched/`** (selain di `main/` atau `uipsd/`) sebelum di-pack ke `patch.xp3`.
+
 Pack folder `./_work_tl/patched` menjadi `patch.xp3` (atau `patch2.xp3` jika `patch.xp3` sudah ada) di direktori utama game:
 ```bash
 python3 MCP-KiriKiri-Translate/cli.py pack ./_work_tl/patched ./patch.xp3

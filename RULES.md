@@ -20,7 +20,7 @@ Aturan wajib bagi AI Agent dan operator saat menggunakan **MCP-KiriKiri-Translat
 
 ## 4. ATURAN MULTI-BAHASA (`krkr_add_language` & `krkr_register_game_language`)
 - Jika file `.scn` (PSB) memiliki beberapa slot bahasa (mis. `ja`, `en`, `zh`), **prioritaskan `krkr_add_language`** untuk menambahkan slot bahasa baru (`id`) tanpa menghapus atau merusak bahasa asli.
-- **WAJIB DAFTARKAN KE KONFIGURASI & UI GAME:** Menambah slot di `.scn` saja tidak cukup. Wajib daftarkan bahasa baru di `main/default.tjs` + `main/syslangtext_<lang>.ini` (`krkr_register_game_language`), serta lengkapi `main/config_pulldown.func`, `uipsd/config_pulldown.csv`, `uipsd/config_game.csv`, dan aset PNG tombol bahasa (`config_pulldown@__<lang>%button;*.png` & `config_game@language%button;<lang>__*.png`). Jika tidak membuat file UI `config_<lang>.csv`, arahkan `SetUILanguageType` untuk `<lang>_ui`/`<lang>_lsui` ke bahasa UI yang sudah ada (mis. `1` = English).
+- **WAJIB DAFTARKAN KE KONFIGURASI & UI GAME:** Menambah slot di `.scn` saja tidak cukup. Wajib daftarkan bahasa baru di `main/default.tjs` + `main/syslangtext_<lang>.ini` (`krkr_register_game_language`), serta lengkapi `main/config_pulldown.func`, `uipsd/config_pulldown.csv`, `uipsd/config_game.csv`, dan aset PNG tombol bahasa (`config_pulldown@__<lang>%button;*.png` & `config_game@language%button;<lang>__*.png`). Jika tidak membuat file UI `config_<lang>.csv`, arahkan `SetUILanguageType` untuk `<lang>_ui`/`<lang>_lsui` ke bahasa UI yang sudah ada (mis. `1` = English). **Salin juga file-file tersebut ke root `patch.xp3`** agar terbaca oleh `Storages.addAutoPath("patch.xp3>")`.
 - Jika game hanya memiliki 1 bahasa atau menggunakan `.ks`, gunakan `krkr_encode_script` setelah backup aman.
 
 ## 5. ATURAN PENGGUNAAN MCP TOOLS
