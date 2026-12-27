@@ -23,6 +23,7 @@ if CURRENT_DIR not in sys.path:
     sys.path.insert(0, CURRENT_DIR)
 
 from kirikiri_core.ks_engine import KSScriptEngine
+from kirikiri_core.multilang import clone_syslangtext_ini, register_language_in_default_tjs
 from kirikiri_core.psb_engine import PSBScenarioEngine
 from kirikiri_core.translator import ContextTranslator
 from kirikiri_core.xp3 import list_xp3, pack_xp3, unpack_xp3
@@ -149,6 +150,28 @@ TOOLS = [
                 "translation_json_path": {"type": "string", "description": "Optional: translated JSON to populate the new language slot."},
             },
             "required": ["original_scn_path", "output_scn_path", "new_lang"],
+        },
+    },
+    {
+        "name": "krkr_register_game_language",
+        "description": "Register a new language code (e.g. 'id') in KiriKiri's main/default.tjs (.multiLangLanguageTags, .multiLangMenuMap, etc.) and clone syslangtext_<src>.ini so the new language appears in the game menu.",
+        "annotations": {
+            "readOnlyHint": False,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "default_tjs_path": {"type": "string", "description": "Path to extracted main/default.tjs."},
+                "output_tjs_path": {"type": "string", "description": "Output path for patched main/default.tjs."},
+                "new_lang": {"type": "string", "description": "New language tag to register (e.g. 'id')."},
+                "lang_label": {"type": "string", "description": "Optional menu label (e.g. '&Indonesian')."},
+                "source_ini_path": {"type": "string", "description": "Optional path to source main/syslangtext_<src>.ini to clone."},
+                "output_ini_path": {"type": "string", "description": "Optional output path for main/syslangtext_<new>.ini."},
+            },
+            "required": ["default_tjs_path", "output_tjs_path", "new_lang"],
         },
     },
     {
@@ -324,6 +347,27 @@ def handle_call_tool(name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
                     "text": (
                         f"Added language '{arguments['new_lang']}' at slot index {slot_idx} "
                         f"-> saved to '{arguments['output_scn_path']}'."
+                    ),
+                }]
+            }
+
+        elif name == "krkr_register_game_language":
+            modified = register_language_in_default_tjs(
+                arguments["default_tjs_path"],
+                arguments["output_tjs_path"],
+                new_lang=arguments["new_lang"],
+                lang_label=arguments.get("lang_label"),
+            )
+            ini_msg = ""
+            if arguments.get("source_ini_path") and arguments.get("output_ini_path"):
+                clone_syslangtext_ini(arguments["source_ini_path"], arguments["output_ini_path"])
+                ini_msg = f" Cloned syslangtext INI -> '{arguments['output_ini_path']}'."
+            return {
+                "content": [{
+                    "type": "text",
+                    "text": (
+                        f"Registered language '{arguments['new_lang']}' in '{arguments['output_tjs_path']}' "
+                        f"(modified={modified}).{ini_msg}"
                     ),
                 }]
             }

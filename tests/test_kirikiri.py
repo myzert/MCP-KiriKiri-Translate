@@ -9,6 +9,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from kirikiri_core.ks_engine import KSScriptEngine
+from kirikiri_core.multilang import register_language_in_default_tjs
 from kirikiri_core.psb_engine import PSBFile, PSBScenarioEngine
 from kirikiri_core.tjs_crypt import detect_and_decode, encode_with_format
 from kirikiri_core.translator import ContextTranslator
@@ -126,6 +127,27 @@ class TestPSBAndAddLanguage(unittest.TestCase):
         self.assertEqual(id_items[0]["original"], "Selamat pagi!")
         self.assertEqual(id_items[1]["original"], "Ya")
 
+    def test_register_language_in_default_tjs(self):
+        sample_tjs = (
+            '\t.multiLangLanguageTags = [ "jp", "en", "tw"];\n'
+            '\t.multiLangTagAliasMap = [\n\t\t"english" => "en",\n\t\t];\n'
+            '\t.multiLangMenuMap = %[\n\ten:"&English",\n\t\t];\n'
+            '\t.multiLangSingleLineSpaceScaleMap = %[ en: 12/lsp ];\n'
+            '\t.PlayLangAchievement = [\n\t\t/*jp*/"日本語でプレイ",\n\t\t/*en*/"英語でプレイ" ];\n'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            in_tjs = os.path.join(tmp, "default.tjs")
+            out_tjs = os.path.join(tmp, "out_default.tjs")
+            with open(in_tjs, "wb") as f:
+                f.write(encode_with_format(sample_tjs, "tjs_mode1"))
+            mod = register_language_in_default_tjs(in_tjs, out_tjs, "id", "&Indonesian")
+            self.assertTrue(mod)
+            dec, _ = detect_and_decode(open(out_tjs, "rb").read())
+            self.assertIn('"id"', dec)
+            self.assertIn('id:"&Indonesian"', dec)
+            self.assertIn('"indonesian" => "id"', dec)
+            self.assertIn('id: 12/lsp', dec)
+
 
 class TestTranslator(unittest.TestCase):
     def test_tag_protection_and_prompt(self):
@@ -153,6 +175,7 @@ class TestMCPServer(unittest.TestCase):
                 "krkr_decode_script",
                 "krkr_encode_script",
                 "krkr_add_language",
+                "krkr_register_game_language",
                 "krkr_translate",
                 "krkr_generate_llm_prompt",
             },

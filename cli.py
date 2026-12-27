@@ -11,6 +11,7 @@ if CURRENT_DIR not in sys.path:
     sys.path.insert(0, CURRENT_DIR)
 
 from kirikiri_core.ks_engine import KSScriptEngine
+from kirikiri_core.multilang import clone_syslangtext_ini, register_language_in_default_tjs
 from kirikiri_core.psb_engine import PSBScenarioEngine
 from kirikiri_core.translator import ContextTranslator
 from kirikiri_core.xp3 import list_xp3, pack_xp3, unpack_xp3
@@ -50,6 +51,14 @@ def main() -> None:
     p_add.add_argument("--new-lang", required=True)
     p_add.add_argument("--from-lang", default=None)
     p_add.add_argument("--trans-json", default=None)
+
+    p_reg = sub.add_parser("register-lang", help="Register new language in main/default.tjs & syslangtext INI")
+    p_reg.add_argument("default_tjs")
+    p_reg.add_argument("out_tjs")
+    p_reg.add_argument("--new-lang", required=True)
+    p_reg.add_argument("--label", default=None)
+    p_reg.add_argument("--src-ini", default=None)
+    p_reg.add_argument("--out-ini", default=None)
 
     p_tl = sub.add_parser("translate", help="Translate dialogue JSON")
     p_tl.add_argument("in_json")
@@ -100,6 +109,11 @@ def main() -> None:
         idx = eng.add_language(args.new_lang, source_lang=args.from_lang, translations=t_items)
         eng.psb.to_file(args.out_scn)
         print(f"Added language '{args.new_lang}' at slot {idx} -> {args.out_scn}")
+    elif args.cmd == "register-lang":
+        mod = register_language_in_default_tjs(args.default_tjs, args.out_tjs, args.new_lang, lang_label=args.label)
+        if args.src_ini and args.out_ini:
+            clone_syslangtext_ini(args.src_ini, args.out_ini)
+        print(f"Registered '{args.new_lang}' in {args.out_tjs} (modified={mod})")
     elif args.cmd == "translate":
         with open(args.in_json, "r", encoding="utf-8") as f:
             items = json.load(f)

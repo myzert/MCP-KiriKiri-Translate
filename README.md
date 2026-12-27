@@ -33,6 +33,7 @@ Bongkar arsip `.xp3`, dekripsi `.tjs` / `.ks`, parse & recompile skenario `.scn`
 | `krkr_decode_script` | Decode `.scn` atau `.ks` ke JSON dialog berkonteks. |
 | `krkr_encode_script` | Compile ulang JSON terjemahan ke `.scn` atau `.ks`. |
 | `krkr_add_language` | Tambah slot bahasa baru (mis. `id`) di file `.scn` multi-bahasa. |
+| `krkr_register_game_language` | Daftarkan bahasa baru (mis. `id`) ke `main/default.tjs` (`.multiLangLanguageTags`, menu, dll.) & kloning `syslangtext_<src>.ini` agar muncul di menu game. |
 | `krkr_translate` | Terjemahkan JSON dialog ke bahasa target (`id`, `en`, dll.). |
 | `krkr_generate_llm_prompt` | Buat prompt konteks VN untuk diterjemahkan oleh LLM. |
 

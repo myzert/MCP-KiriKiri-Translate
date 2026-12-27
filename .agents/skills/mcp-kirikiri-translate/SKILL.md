@@ -64,8 +64,10 @@ Atau via MCP: `krkr_unpack_xp3(xp3_path="after.xp3", output_dir="./_work_tl/extr
 
 ### Langkah 6: Build / Tambah Bahasa Baru
 - **Opsi A — Tambah Bahasa Baru (Unik KiriKiri Multi-Bahasa):**
-  Gunakan `krkr_add_language` agar bahasa asli (JA/EN/ZH) tetap utuh dan Bahasa Indonesia (`id`) ditambahkan sebagai slot baru:
-  `krkr_add_language(original_scn_path=..., output_scn_path=..., new_lang="id", source_lang="1", translation_json_path=...)`
+  1. Tambahkan slot bahasa baru di setiap file `.scn` dengan `krkr_add_language`:
+     `krkr_add_language(original_scn_path=..., output_scn_path=..., new_lang="id", source_lang="1", translation_json_path=...)`
+  2. **WAJIB JUGA** daftarkan bahasa baru ke konfigurasi game (`main/default.tjs` & `main/syslangtext_<src>.ini`) agar muncul di menu bahasa game menggunakan `krkr_register_game_language` (atau `cli.py register-lang`):
+     `krkr_register_game_language(default_tjs_path="./_work_tl/extracted/main/default.tjs", output_tjs_path="./_work_tl/patched/main/default.tjs", new_lang="id", lang_label="&Indonesian", source_ini_path="./_work_tl/extracted/main/syslangtext_en.ini", output_ini_path="./_work_tl/patched/main/syslangtext_id.ini")`
 - **Opsi B — Timpa Slot Bahasa Tertentu:**
   Gunakan `krkr_encode_script(original_script_path=..., translation_json_path=..., output_script_path=..., target_lang="1")`.
 
