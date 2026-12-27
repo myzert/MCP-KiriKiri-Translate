@@ -1,0 +1,8 @@
+# KiriKiri-Ethornell-Translate Cursor / AI Rules
+
+1. MANDATORY BACKUP FIRST: Never unpack, edit, overwrite, or pack any KiriKiri game file (.xp3, .scn, .ks, .tjs) until you have backed up the target files into `_backup_original/` inside the game directory and verified the backup exists.
+2. WORK IN GAME DIRECTORY: Operate directly inside the KiriKiri game root directory (where *.exe and *.xp3 reside), using `_work_tl/` for temporary extracted/decoded/patched files and `patch.xp3` for the final overlay.
+3. FOLLOW SKILL & RULES: Always read `SKILL.md` and `RULES.md` before starting.
+4. PRESERVE ENGINE TAGS: Never strip or corrupt KiriKiri tags (`[r]`, `[l]`, `[p]`, `[cm]`, `<I>`, `</I>`, `\n`, `%s`) or dialogue quotes (`「...」`).
+5. MULTI-LANGUAGE FIRST: On multi-language `.scn` (PSB) games, prefer `krkr_add_language` to add a new language slot (e.g. `id`) instead of overwriting existing languages.
+6. VERIFY CHANGES: After editing core Python modules, run `python3 -m unittest discover -s tests -v`.

@@ -1,0 +1,115 @@
+---
+name: kirikiri-ethornell-translate
+description: Panduan lengkap untuk AI Agent dalam membongkar, menerjemahkan, menambah bahasa baru, dan mem-pack ulang game engine KiriKiri2 / KiriKiriZ / KAG / PSB (.xp3, .scn, .ks, .tjs) menggunakan MCP server atau CLI KiriKiri-Ethornell-Translate.
+---
+
+# KiriKiri-Ethornell-Translate — AI Agent Skill
+
+> [!CAUTION]
+> **ATURAN WAJIB SEBELUM EKSEKUSI (MANDATORY BACKUP RULE):**
+> 1. **WAJIB BACKUP DULU** sebelum mengubah, menimpa, atau mem-pack file game apa pun!
+> 2. Sebelum menjalankan proses terjemahan/patching di dalam folder game, AI **HARUS** membuat folder backup (misalnya `./_backup_original/`) dan menyalin file target asli (`.xp3` yang akan dimodifikasi, `savedata/`, atau `*.exe` / `*.dll` terkait) — **atau** gunakan metode overlay `patch.xp3` / `patch2.xp3` tanpa menyentuh `.xp3` asli, namun tetap wajib mem-backup jika ada file asli yang akan ditimpa.
+> 3. **DILARANG KERAS** menghapus atau menimpa file `.xp3` asli sebelum backup terverifikasi ada dan ukurannya cocok.
+
+---
+
+## Konteks Kerja AI
+- AI bekerja **langsung di dalam direktori game KiriKiri** (tempat `*.exe` dan `*.xp3` berada).
+- Jangan pernah memodifikasi file game asli tanpa backup.
+- Gunakan folder kerja sementara (misalnya `./_work_tl/extracted/`, `./_work_tl/json/`, `./_work_tl/patched/`) di dalam folder game, lalu bersihkan atau rapikan setelah `patch.xp3` selesai dibuat.
+
+---
+
+## Alur Kerja Standar untuk AI Agent
+
+### Langkah 1: Backup Wajib (WAJIB DILAKUKAN PERTAMA)
+Sebelum melakukan apa pun:
+```bash
+mkdir -p _backup_original
+# Contoh jika akan memodifikasi after.xp3 atau data.xp3:
+cp -n data.xp3 _backup_original/data.xp3
+cp -n after.xp3 _backup_original/after.xp3
+ls -lh _backup_original/
+```
+*(Jika menggunakan metode `patch.xp3` overlay, pastikan tetap cek apakah sudah ada `patch.xp3` sebelumnya—jika ada, backup dulu ke `_backup_original/patch.xp3.bak`!)*
+
+### Langkah 2: Inspeksi Arsip `.xp3`
+Gunakan MCP tool `krkr_get_info` atau CLI:
+```bash
+python3 KiriKiri-Ethornell-Translate/cli.py info after.xp3
+```
+
+### Langkah 3: Unpack File Skenario / Teks Saja
+Ekstrak hanya file yang perlu diterjemahkan (`.scn`, `.ks`, `.tjs`, `.csv`) agar cepat dan hemat storage:
+```bash
+python3 KiriKiri-Ethornell-Translate/cli.py unpack after.xp3 ./_work_tl/extracted --ext .scn .ks .tjs
+```
+Atau via MCP: `krkr_unpack_xp3(xp3_path="after.xp3", output_dir="./_work_tl/extracted", extensions=[".scn", ".ks", ".tjs"])`.
+
+### Langkah 4: Decode Skenario ke JSON
+- Untuk `.scn` (PSB multi-bahasa / KAGEX / E-mote):
+  - Cek jumlah bahasa dengan `krkr_get_info` pada file `.scn`.
+  - Decode bahasa sumber (misal slot `0` = Jepang atau `1` = Inggris):
+    `krkr_decode_script(script_path="./_work_tl/extracted/after01_02.txt.scn", output_json_path="./_work_tl/json/after01_02.json", lang="1")`
+- Untuk `.ks` (KAG Script):
+  - `krkr_decode_script(script_path="./_work_tl/extracted/scene01.ks", output_json_path="./_work_tl/json/scene01.json")`
+
+### Langkah 5: Terjemahkan dengan Konteks VN
+- Gunakan `krkr_translate` (otomatis bulk batching + proteksi tag `[r]`, `[l]`, `[p]`, `%s`, `\n`, honorifics), **ATAU**
+- Gunakan `krkr_generate_llm_prompt` agar AI menerjemahkan langsung dengan kualitas tinggi dan konsistensi karakter/konteks, lalu simpan ke `*_id.json`.
+- **Aturan Wajib Terjemahan:**
+  - Jangan hapus/ubah tag KiriKiri (`[r]`, `[l]`, `[p]`, `<I>`, `</I>`, `\n`, `%s`).
+  - Pertahankan tanda kutip dialog (`「...」` atau `"..."`) sesuai format asli.
+  - Pertahankan honorifics (`-san`, `-kun`, `-chan`, `Senpai`, `Sensei`) jika sesuai konteks VN.
+
+### Langkah 6: Build / Tambah Bahasa Baru
+- **Opsi A — Tambah Bahasa Baru (Unik KiriKiri Multi-Bahasa):**
+  Gunakan `krkr_add_language` agar bahasa asli (JA/EN/ZH) tetap utuh dan Bahasa Indonesia (`id`) ditambahkan sebagai slot baru:
+  `krkr_add_language(original_scn_path=..., output_scn_path=..., new_lang="id", source_lang="1", translation_json_path=...)`
+- **Opsi B — Timpa Slot Bahasa Tertentu:**
+  Gunakan `krkr_encode_script(original_script_path=..., translation_json_path=..., output_script_path=..., target_lang="1")`.
+
+### Langkah 7: Pack ke `patch.xp3`
+Pack folder `./_work_tl/patched` menjadi `patch.xp3` (atau `patch2.xp3` jika `patch.xp3` sudah ada) di direktori utama game:
+```bash
+python3 KiriKiri-Ethornell-Translate/cli.py pack ./_work_tl/patched ./patch.xp3
+```
+
+---
+
+## Command Prompt Siap Paste untuk AI
+
+Salin dan tempel salah satu prompt di bawah ini ke AI Agent saat berada **langsung di dalam folder game KiriKiri**:
+
+### 1. Prompt Terjemah Otomatis + Tambah Bahasa Baru (`id`)
+```text
+Kamu bekerja langsung di dalam folder game KiriKiri ini.
+ATURAN WAJIB: Sebelum melakukan unpack, edit, atau packing apa pun, WAJIB buat backup terlebih dahulu ke folder `_backup_original/` (backup file `.xp3` target dan `patch.xp3` jika sudah ada). Jangan pernah menimpa file asli tanpa backup!
+
+Setelah backup aman:
+1. Baca `KiriKiri-Ethornell-Translate/SKILL.md` dan gunakan MCP/CLI `KiriKiri-Ethornell-Translate`.
+2. Inspeksi file `.xp3` di folder game ini dan ekstrak hanya file skenario (`.scn` / `.ks`).
+3. Decode skenario ke JSON, terjemahkan ke Bahasa Indonesia (`id`) dengan gaya VN yang alami (jaga tag `[r]`, `[l]`, `[p]`, `%s`, kutip `「...」`, dan honorifics).
+4. Jika game mendukung multi-bahasa (`.scn`), gunakan `krkr_add_language` untuk menambahkan slot bahasa `id` tanpa menghapus bahasa asli. Jika tidak, gunakan `krkr_encode_script`.
+5. Pack hasil patch ke `patch.xp3` di root folder game dan verifikasi hasilnya.
+```
+
+### 2. Prompt Terjemah Pakai Otak LLM (Kualitas Maksimal)
+```text
+Kamu bekerja langsung di dalam folder game KiriKiri ini.
+PERINGATAN WAJIB: Lakukan BACKUP dulu ke `_backup_original/` sebelum menyentuh file game apa pun!
+
+Tugasmu:
+1. Backup `.xp3` target / `patch.xp3` (jika ada) ke `_backup_original/`.
+2. Unpack file `.scn` / `.ks` dari arsip `.xp3` ke `./_work_tl/extracted/`.
+3. Decode ke JSON menggunakan `krkr_decode_script` / `cli.py decode`.
+4. Terjemahkan dialognya langsung oleh kamu sendiri (perhatikan speaker, konteks baris sebelumnya, nada bicara karakter, serta pertahankan semua tag KiriKiri dan honorifics) lalu simpan ke `*_id.json`.
+5. Compile ulang ke `./_work_tl/patched/` dan pack menjadi `patch.xp3`.
+```
+
+### 3. Prompt Cepat Cek & Bongkar Saja (Tanpa Modifikasi Game)
+```text
+Kamu berada langsung di dalam folder game KiriKiri ini.
+Jangan ubah atau timpa file game apa pun.
+Gunakan `KiriKiri-Ethornell-Translate` untuk menginspeksi semua file `.xp3` di folder ini, daftar file skenario (`.scn`, `.ks`, `.tjs`), serta bahasa apa saja yang tersedia di dalam skenarionya.
+```

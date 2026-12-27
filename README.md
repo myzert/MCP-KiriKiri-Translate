@@ -38,9 +38,35 @@ Bongkar arsip `.xp3`, dekripsi `.tjs` / `.ks`, parse & recompile skenario `.scn`
 
 ---
 
-## Integrasi MCP & AI Skill
+## Integrasi MCP, Skill & Rules AI
 
-- **AI Agent Skill (`SKILL.md`):** Lihat [SKILL.md](SKILL.md) untuk panduan lengkap bagi AI Agent, aturan **wajib backup sebelum eksekusi**, serta **command prompt siap paste** yang dijalankan langsung di dalam folder game.
+- **AI Agent Skill (`SKILL.md`):** Lihat [SKILL.md](SKILL.md) (juga tersedia di [.agents/skills/kirikiri-ethornell-translate/SKILL.md](.agents/skills/kirikiri-ethornell-translate/SKILL.md)) untuk panduan lengkap AI Agent, aturan **wajib backup sebelum eksekusi**, serta **command prompt siap paste** yang dijalankan langsung di dalam folder game.
+- **Aturan Wajib (`RULES.md` / `AGENTS.md` / `.cursorrules`):** Lihat [RULES.md](RULES.md), [AGENTS.md](AGENTS.md), [.cursorrules](.cursorrules), dan [.agents/rules/kirikiri-translate.md](.agents/rules/kirikiri-translate.md) untuk aturan keselamatan backup, proteksi tag KiriKiri, dan alur multi-bahasa.
+
+### Struktur Repositori
+```text
+KiriKiri-Ethornell-Translate/
+├── kirikiri_core/
+│   ├── xp3.py          # Unpack & pack arsip .xp3 (v1/v2)
+│   ├── psb_engine.py   # Parser/compiler PSB (.scn) & add_language
+│   ├── ks_engine.py    # Parser/compiler KAG (.ks)
+│   ├── tjs_crypt.py    # Dekripsi/enkripsi TJS (FE FE 01/02 FF FE)
+│   └── translator.py   # Mesin translasi konteks VN & bulk batching
+├── tests/
+│   └── test_kirikiri.py
+├── .agents/
+│   ├── rules/kirikiri-translate.md
+│   └── skills/kirikiri-ethornell-translate/SKILL.md
+├── server.py           # MCP Server (JSON-RPC 2.0 stdio)
+├── cli.py              # Antarmuka CLI mandiri
+├── mcp_config.json     # Konfigurasi MCP Client
+├── SKILL.md            # Skill AI + Prompt siap paste
+├── RULES.md            # Aturan wajib backup & workflow
+├── AGENTS.md           # Entrypoint instruksi AI Agent
+├── .cursorrules        # Aturan untuk Cursor AI
+├── LICENSE             # GNU GPL-3.0
+└── README.md
+```
 
 ### Antigravity CLI (`agy`)
 ```bash
