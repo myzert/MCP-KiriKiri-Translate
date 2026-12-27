@@ -4,5 +4,5 @@
 2. WORK IN GAME DIRECTORY: Operate directly inside the KiriKiri game root directory (where *.exe and *.xp3 reside), using `_work_tl/` for temporary extracted/decoded/patched files and `patch.xp3` for the final overlay.
 3. FOLLOW SKILL & RULES: Always read `SKILL.md` and `RULES.md` before starting.
 4. PRESERVE ENGINE TAGS: Never strip or corrupt KiriKiri tags (`[r]`, `[l]`, `[p]`, `[cm]`, `<I>`, `</I>`, `\n`, `%s`) or dialogue quotes (`「...」`).
-5. MULTI-LANGUAGE FIRST: On multi-language `.scn` (PSB) games, prefer `krkr_add_language` to add a new language slot (e.g. `id`) instead of overwriting existing languages.
+5. MULTI-LANGUAGE FIRST: On multi-language `.scn` (PSB) games, prefer `krkr_add_language` to add a new language slot (e.g. `id`), AND always register it via `krkr_register_game_language` (`main/default.tjs` + `main/syslangtext_<lang>.ini`) plus update `main/config_pulldown.func`, `uipsd/config_pulldown.csv`, `uipsd/config_game.csv`, and language button PNGs (keeping `SetUILanguageType(1)` if no `config_<lang>.csv` exists).
 6. VERIFY CHANGES: After editing core Python modules, run `python3 -m unittest discover -s tests -v`.
