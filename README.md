@@ -38,6 +38,21 @@ Bongkar arsip `.xp3`, dekripsi `.tjs` / `.ks`, parse & recompile skenario `.scn`
 
 ---
 
+## Prompt Setup Otomatis MCP & Skill oleh AI
+
+Salin dan tempel prompt ini ke AI Agent (Antigravity `agy`, Claude, atau Cursor) di dalam folder game / repositori agar AI **menginstal MCP server, mengaktifkan skill & rules, serta memverifikasi semuanya secara otomatis**:
+
+```text
+Tolong setup MCP server dan AI Skill untuk `KiriKiri-Ethornell-Translate` secara otomatis di environment ini:
+1. Deteksi path absolut folder `KiriKiri-Ethornell-Translate`.
+2. Daftarkan MCP server `kirikiri-ethornell-translate` ke konfigurasi MCP client yang aktif (misalnya via `agy mcp add --env PYTHONIOENCODING=utf-8 --env PYTHONPATH=<PATH_REPO> kirikiri-ethornell-translate python3 <PATH_REPO>/server.py` atau update file `mcp_config.json` / config Claude/Cursor).
+3. Pastikan Skill (`SKILL.md` / `.agents/skills/kirikiri-ethornell-translate/SKILL.md`) dan Rules (`RULES.md`, `AGENTS.md`, `.cursorrules`, `.agents/rules/kirikiri-translate.md`) terbaca dan aktif.
+4. Jalankan `python3 -m unittest discover -s tests -v` di dalam folder repo untuk memastikan semua modul dan MCP server berjalan normal.
+5. Ingat aturan wajib di `RULES.md`: sebelum membongkar/mengubah file game KiriKiri apa pun, wajib backup dulu ke `_backup_original/`.
+```
+
+---
+
 ## Integrasi MCP, Skill & Rules AI
 
 - **AI Agent Skill (`SKILL.md`):** Lihat [SKILL.md](SKILL.md) (juga tersedia di [.agents/skills/kirikiri-ethornell-translate/SKILL.md](.agents/skills/kirikiri-ethornell-translate/SKILL.md)) untuk panduan lengkap AI Agent, aturan **wajib backup sebelum eksekusi**, serta **command prompt siap paste** yang dijalankan langsung di dalam folder game.
