@@ -390,7 +390,7 @@ def run_stdio_server() -> None:
                 "result": {
                     "protocolVersion": "2024-11-05",
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kirikiri-ethornell-translate", "version": "1.0.0"},
+                    "serverInfo": {"name": "mcp-kirikiri-translate", "version": "1.0.0"},
                 },
             }
             sys.stdout.write(json.dumps(resp) + "\n")

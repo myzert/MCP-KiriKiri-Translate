@@ -1,6 +1,6 @@
-# RULES — KiriKiri-Ethornell-Translate
+# RULES — MCP-KiriKiri-Translate
 
-Aturan wajib bagi AI Agent dan operator saat menggunakan **KiriKiri-Ethornell-Translate**.
+Aturan wajib bagi AI Agent dan operator saat menggunakan **MCP-KiriKiri-Translate**.
 
 ---
 

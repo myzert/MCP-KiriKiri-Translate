@@ -1,4 +1,4 @@
-# KiriKiri-Ethornell-Translate
+# MCP-KiriKiri-Translate
 
 **Model Context Protocol (MCP) Server & CLI Toolkit for KiriKiri2 / KiriKiriZ Visual Novel Translation & Multi-Language Modding.**
 
@@ -44,11 +44,11 @@ Salin dan tempel prompt ini ke AI Agent (Antigravity `agy`, Claude, atau Cursor)
 
 ```text
 Kamu bekerja langsung di dalam folder game KiriKiri ini.
-Tolong clone dan setup `KiriKiri-Ethornell-Translate` (MCP server + AI Skill) secara otomatis:
-1. Jika folder `KiriKiri-Ethornell-Translate` belum ada di sini, clone dari GitHub:
-   `git clone https://github.com/myzert/KiriKiri-Ethornell-Translate.git`
-2. Deteksi path absolut folder `KiriKiri-Ethornell-Translate` dan daftarkan MCP server `kirikiri-ethornell-translate` ke MCP client yang aktif:
-   - Antigravity: `agy mcp add --env PYTHONIOENCODING=utf-8 --env PYTHONPATH=<PATH_REPO> kirikiri-ethornell-translate python3 <PATH_REPO>/server.py`
+Tolong clone dan setup `MCP-KiriKiri-Translate` (MCP server + AI Skill) secara otomatis:
+1. Jika folder `MCP-KiriKiri-Translate` belum ada di sini, clone dari GitHub:
+   `git clone https://github.com/myzert/MCP-KiriKiri-Translate.git`
+2. Deteksi path absolut folder `MCP-KiriKiri-Translate` dan daftarkan MCP server `mcp-kirikiri-translate` ke MCP client yang aktif:
+   - Antigravity: `agy mcp add --env PYTHONIOENCODING=utf-8 --env PYTHONPATH=<PATH_REPO> mcp-kirikiri-translate python3 <PATH_REPO>/server.py`
    - Claude/Cursor: update konfigurasi MCP menggunakan `mcp_config.json` dengan path absolut `<PATH_REPO>/server.py`.
 3. Baca dan aktifkan Skill & Rules dari `<PATH_REPO>/SKILL.md`, `<PATH_REPO>/RULES.md`, `<PATH_REPO>/AGENTS.md`, `<PATH_REPO>/.cursorrules`, dan `<PATH_REPO>/.agents/`.
 4. Jalankan `python3 -m unittest discover -s tests -v` di dalam `<PATH_REPO>` untuk memastikan semua modul & MCP server normal.
@@ -59,12 +59,12 @@ Tolong clone dan setup `KiriKiri-Ethornell-Translate` (MCP server + AI Skill) se
 
 ## Integrasi MCP, Skill & Rules AI
 
-- **AI Agent Skill (`SKILL.md`):** Lihat [SKILL.md](SKILL.md) (juga tersedia di [.agents/skills/kirikiri-ethornell-translate/SKILL.md](.agents/skills/kirikiri-ethornell-translate/SKILL.md)) untuk panduan lengkap AI Agent, aturan **wajib backup sebelum eksekusi**, serta **command prompt siap paste** yang dijalankan langsung di dalam folder game.
+- **AI Agent Skill (`SKILL.md`):** Lihat [SKILL.md](SKILL.md) (juga tersedia di [.agents/skills/mcp-kirikiri-translate/SKILL.md](.agents/skills/mcp-kirikiri-translate/SKILL.md)) untuk panduan lengkap AI Agent, aturan **wajib backup sebelum eksekusi**, serta **command prompt siap paste** yang dijalankan langsung di dalam folder game.
 - **Aturan Wajib (`RULES.md` / `AGENTS.md` / `.cursorrules`):** Lihat [RULES.md](RULES.md), [AGENTS.md](AGENTS.md), [.cursorrules](.cursorrules), dan [.agents/rules/kirikiri-translate.md](.agents/rules/kirikiri-translate.md) untuk aturan keselamatan backup, proteksi tag KiriKiri, dan alur multi-bahasa.
 
 ### Struktur Repositori
 ```text
-KiriKiri-Ethornell-Translate/
+MCP-KiriKiri-Translate/
 ├── kirikiri_core/
 │   ├── xp3.py          # Unpack & pack arsip .xp3 (v1/v2)
 │   ├── psb_engine.py   # Parser/compiler PSB (.scn) & add_language
@@ -75,7 +75,7 @@ KiriKiri-Ethornell-Translate/
 │   └── test_kirikiri.py
 ├── .agents/
 │   ├── rules/kirikiri-translate.md
-│   └── skills/kirikiri-ethornell-translate/SKILL.md
+│   └── skills/mcp-kirikiri-translate/SKILL.md
 ├── server.py           # MCP Server (JSON-RPC 2.0 stdio)
 ├── cli.py              # Antarmuka CLI mandiri
 ├── mcp_config.json     # Konfigurasi MCP Client
@@ -89,11 +89,11 @@ KiriKiri-Ethornell-Translate/
 
 ### Antigravity CLI (`agy`)
 ```bash
-agy mcp add --env PYTHONIOENCODING=utf-8 --env PYTHONPATH=/path/to/KiriKiri-Ethornell-Translate kirikiri-ethornell-translate python3 /path/to/KiriKiri-Ethornell-Translate/server.py
+agy mcp add --env PYTHONIOENCODING=utf-8 --env PYTHONPATH=/path/to/MCP-KiriKiri-Translate mcp-kirikiri-translate python3 /path/to/MCP-KiriKiri-Translate/server.py
 ```
 
 ### Claude Desktop / Cursor (`mcp_config.json`)
-Lihat `mcp_config.json` dan sesuaikan path ke folder `KiriKiri-Ethornell-Translate`.
+Lihat `mcp_config.json` dan sesuaikan path ke folder `MCP-KiriKiri-Translate`.
 
 ---
 

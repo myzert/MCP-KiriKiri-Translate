@@ -1,6 +1,6 @@
 # AGENTS.md — Panduan AI Agent
 
-Selamat datang di **KiriKiri-Ethornell-Translate**.
+Selamat datang di **MCP-KiriKiri-Translate**.
 
 Sebelum menjalankan tugas apa pun di repositori ini atau di dalam folder game KiriKiri:
 1. **Baca dan patuhi [RULES.md](RULES.md)** — terutama **Aturan Wajib Backup** ke `_backup_original/` sebelum menyentuh file game apa pun.

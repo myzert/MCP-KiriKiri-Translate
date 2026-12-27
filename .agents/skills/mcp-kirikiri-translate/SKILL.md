@@ -1,9 +1,9 @@
 ---
-name: kirikiri-ethornell-translate
-description: Panduan lengkap untuk AI Agent dalam membongkar, menerjemahkan, menambah bahasa baru, dan mem-pack ulang game engine KiriKiri2 / KiriKiriZ / KAG / PSB (.xp3, .scn, .ks, .tjs) menggunakan MCP server atau CLI KiriKiri-Ethornell-Translate.
+name: mcp-kirikiri-translate
+description: Panduan lengkap untuk AI Agent dalam membongkar, menerjemahkan, menambah bahasa baru, dan mem-pack ulang game engine KiriKiri2 / KiriKiriZ / KAG / PSB (.xp3, .scn, .ks, .tjs) menggunakan MCP server atau CLI MCP-KiriKiri-Translate.
 ---
 
-# KiriKiri-Ethornell-Translate — AI Agent Skill
+# MCP-KiriKiri-Translate — AI Agent Skill
 
 > [!CAUTION]
 > **ATURAN WAJIB SEBELUM EKSEKUSI (MANDATORY BACKUP RULE):**
@@ -36,13 +36,13 @@ ls -lh _backup_original/
 ### Langkah 2: Inspeksi Arsip `.xp3`
 Gunakan MCP tool `krkr_get_info` atau CLI:
 ```bash
-python3 KiriKiri-Ethornell-Translate/cli.py info after.xp3
+python3 MCP-KiriKiri-Translate/cli.py info after.xp3
 ```
 
 ### Langkah 3: Unpack File Skenario / Teks Saja
 Ekstrak hanya file yang perlu diterjemahkan (`.scn`, `.ks`, `.tjs`, `.csv`) agar cepat dan hemat storage:
 ```bash
-python3 KiriKiri-Ethornell-Translate/cli.py unpack after.xp3 ./_work_tl/extracted --ext .scn .ks .tjs
+python3 MCP-KiriKiri-Translate/cli.py unpack after.xp3 ./_work_tl/extracted --ext .scn .ks .tjs
 ```
 Atau via MCP: `krkr_unpack_xp3(xp3_path="after.xp3", output_dir="./_work_tl/extracted", extensions=[".scn", ".ks", ".tjs"])`.
 
@@ -72,7 +72,7 @@ Atau via MCP: `krkr_unpack_xp3(xp3_path="after.xp3", output_dir="./_work_tl/extr
 ### Langkah 7: Pack ke `patch.xp3`
 Pack folder `./_work_tl/patched` menjadi `patch.xp3` (atau `patch2.xp3` jika `patch.xp3` sudah ada) di direktori utama game:
 ```bash
-python3 KiriKiri-Ethornell-Translate/cli.py pack ./_work_tl/patched ./patch.xp3
+python3 MCP-KiriKiri-Translate/cli.py pack ./_work_tl/patched ./patch.xp3
 ```
 
 ---
@@ -87,7 +87,7 @@ Kamu bekerja langsung di dalam folder game KiriKiri ini.
 ATURAN WAJIB: Sebelum melakukan unpack, edit, atau packing apa pun, WAJIB buat backup terlebih dahulu ke folder `_backup_original/` (backup file `.xp3` target dan `patch.xp3` jika sudah ada). Jangan pernah menimpa file asli tanpa backup!
 
 Setelah backup aman:
-1. Baca `KiriKiri-Ethornell-Translate/SKILL.md` dan gunakan MCP/CLI `KiriKiri-Ethornell-Translate`.
+1. Baca `MCP-KiriKiri-Translate/SKILL.md` dan gunakan MCP/CLI `MCP-KiriKiri-Translate`.
 2. Inspeksi file `.xp3` di folder game ini dan ekstrak hanya file skenario (`.scn` / `.ks`).
 3. Decode skenario ke JSON, terjemahkan ke Bahasa Indonesia (`id`) dengan gaya VN yang alami (jaga tag `[r]`, `[l]`, `[p]`, `%s`, kutip `「...」`, dan honorifics).
 4. Jika game mendukung multi-bahasa (`.scn`), gunakan `krkr_add_language` untuk menambahkan slot bahasa `id` tanpa menghapus bahasa asli. Jika tidak, gunakan `krkr_encode_script`.
@@ -111,5 +111,5 @@ Tugasmu:
 ```text
 Kamu berada langsung di dalam folder game KiriKiri ini.
 Jangan ubah atau timpa file game apa pun.
-Gunakan `KiriKiri-Ethornell-Translate` untuk menginspeksi semua file `.xp3` di folder ini, daftar file skenario (`.scn`, `.ks`, `.tjs`), serta bahasa apa saja yang tersedia di dalam skenarionya.
+Gunakan `MCP-KiriKiri-Translate` untuk menginspeksi semua file `.xp3` di folder ini, daftar file skenario (`.scn`, `.ks`, `.tjs`), serta bahasa apa saja yang tersedia di dalam skenarionya.
 ```

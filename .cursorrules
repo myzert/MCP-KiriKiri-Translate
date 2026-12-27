@@ -1,4 +1,4 @@
-# KiriKiri-Ethornell-Translate Cursor / AI Rules
+# MCP-KiriKiri-Translate Cursor / AI Rules
 
 1. MANDATORY BACKUP FIRST: Never unpack, edit, overwrite, or pack any KiriKiri game file (.xp3, .scn, .ks, .tjs) until you have backed up the target files into `_backup_original/` inside the game directory and verified the backup exists.
 2. WORK IN GAME DIRECTORY: Operate directly inside the KiriKiri game root directory (where *.exe and *.xp3 reside), using `_work_tl/` for temporary extracted/decoded/patched files and `patch.xp3` for the final overlay.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone CLI for KiriKiri-Ethornell-Translate."""
+"""Standalone CLI for MCP-KiriKiri-Translate."""
 
 import argparse
 import json
